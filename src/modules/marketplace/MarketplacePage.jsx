@@ -56,14 +56,14 @@ function ToastContainer() {
   );
 }
 
-function MarketplaceShell() {
+function MarketplaceShell({ onOpenContact }) {
   return (
     <div className="marketplace-scope">
       <MarketplaceNavbar />
 
       <main className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="flex flex-col lg:flex-row gap-6 items-start">
-          <CategorySidebar />
+          <CategorySidebar onOpenContact={onOpenContact} />
 
           <section className="flex-1 min-w-0 w-full">
             <ProductFilters />
@@ -81,10 +81,10 @@ function MarketplaceShell() {
   );
 }
 
-export function MarketplacePage() {
+export function MarketplacePage({ onOpenContact }) {
   return (
     <MarketplaceProvider>
-      <MarketplaceShell />
+      <MarketplaceShell onOpenContact={onOpenContact} />
     </MarketplaceProvider>
   );
 }

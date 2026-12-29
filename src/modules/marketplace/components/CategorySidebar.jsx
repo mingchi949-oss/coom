@@ -12,6 +12,7 @@ import {
   ChevronRight,
   X,
   SlidersHorizontal,
+  Mail,
 } from 'lucide-react';
 import { useMarketplace, MAX_PRICE_LIMIT } from '../context/MarketplaceContext';
 
@@ -34,7 +35,7 @@ const PRICE_PRESETS = [
   { label: '$500+', range: [500, MAX_PRICE_LIMIT] },
 ];
 
-function SidebarContent({ onSelectDone }) {
+function SidebarContent({ onSelectDone, onOpenContact }) {
   const {
     categories,
     categoryCounts,
@@ -244,8 +245,8 @@ function SidebarContent({ onSelectDone }) {
         </div>
       </div>
 
-      {/* Reset All */}
-      <div className="pt-4 border-t border-slate-200">
+      {/* Reset All & Contact */}
+      <div className="pt-4 border-t border-slate-200 space-y-2">
         <button
           type="button"
           onClick={() => {
@@ -256,12 +257,26 @@ function SidebarContent({ onSelectDone }) {
         >
           Reset All Filters
         </button>
+
+        {onOpenContact && (
+          <button
+            type="button"
+            onClick={() => {
+              onOpenContact();
+              onSelectDone?.();
+            }}
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+          >
+            <Mail className="w-4 h-4" />
+            <span>Contact Us</span>
+          </button>
+        )}
       </div>
     </div>
   );
 }
 
-export function CategorySidebar() {
+export function CategorySidebar({ onOpenContact }) {
   const { isMobileSidebarOpen, setIsMobileSidebarOpen } = useMarketplace();
 
   return (
@@ -269,7 +284,7 @@ export function CategorySidebar() {
       {/* Desktop Sticky Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0">
         <div className="sticky top-22 bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 max-h-[calc(100vh-6.5rem)] overflow-y-auto marketplace-scroll">
-          <SidebarContent />
+          <SidebarContent onOpenContact={onOpenContact} />
         </div>
       </aside>
 
@@ -292,7 +307,7 @@ export function CategorySidebar() {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <SidebarContent onSelectDone={() => setIsMobileSidebarOpen(false)} />
+            <SidebarContent onOpenContact={onOpenContact} onSelectDone={() => setIsMobileSidebarOpen(false)} />
           </div>
         </div>
       )}

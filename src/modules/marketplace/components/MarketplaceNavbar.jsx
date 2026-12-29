@@ -1,7 +1,5 @@
-import { useState } from 'react';
-import { Search, Heart, ShoppingCart, User, Menu, X, Store, LogOut } from 'lucide-react';
+import { Search, Heart, ShoppingCart, User, Menu, X, Store } from 'lucide-react';
 import { useMarketplace } from '../context/MarketplaceContext';
-import { CardDemo } from '@/components/CardDemo';
 
 export function MarketplaceNavbar() {
   const {
@@ -16,36 +14,7 @@ export function MarketplaceNavbar() {
     resetFilters,
   } = useMarketplace();
 
-  const [isLoginOpen, setIsLoginOpen] = useState(false);
-  const [user, setUser] = useState(() => {
-    try {
-      const saved = localStorage.getItem('vervemart_user');
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
-
-  const handleLoginSuccess = (userData) => {
-    setUser(userData);
-    try {
-      localStorage.setItem('vervemart_user', JSON.stringify(userData));
-    } catch {
-      // ignore storage errors
-    }
-  };
-
-  const handleLogout = () => {
-    setUser(null);
-    try {
-      localStorage.removeItem('vervemart_user');
-    } catch {
-      // ignore storage errors
-    }
-  };
-
   return (
-    <>
     <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 sm:gap-6">
         {/* Left: Mobile menu toggle + Brand Logo */}
@@ -137,65 +106,16 @@ export function MarketplaceNavbar() {
             </span>
           </button>
 
-          {/* User Account / Login Button */}
-          {user ? (
-            <div className="flex items-center gap-2">
-              <div
-                className="hidden md:flex items-center gap-2 px-3 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium"
-                title={user.email}
-              >
-                <User className="w-4 h-4 text-emerald-600" />
-                <span className="max-w-[140px] truncate">{user.email}</span>
-              </div>
-              <button
-                type="button"
-                onClick={handleLogout}
-                title="Log out"
-                aria-label="Log out"
-                className="flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 hover:bg-rose-50 border border-slate-200 hover:border-rose-200 text-slate-600 hover:text-rose-600 transition-colors cursor-pointer"
-              >
-                <LogOut className="w-4 h-4" />
-              </button>
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setIsLoginOpen(true)}
-              className="flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
-              title="Login"
-              aria-label="Open login"
-            >
-              <User className="w-5 h-5" />
-            </button>
-          )}
+          {/* Visual-only User Icon (no profile page) */}
+          <div
+            className="hidden sm:flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 text-slate-600"
+            title="Guest Shopper"
+            aria-label="User account icon"
+          >
+            <User className="w-5 h-5" />
+          </div>
         </div>
       </div>
     </header>
-
-    {isLoginOpen && (
-      <div
-        className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
-        onClick={() => setIsLoginOpen(false)}
-      >
-        <div
-          className="relative w-full max-w-sm"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <button
-            type="button"
-            onClick={() => setIsLoginOpen(false)}
-            aria-label="Close login modal"
-            className="absolute -top-3 -right-3 z-10 w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-slate-900 shadow-sm flex items-center justify-center cursor-pointer"
-          >
-            <X className="w-4 h-4" />
-          </button>
-          <CardDemo
-            onLoginSuccess={handleLoginSuccess}
-            onClose={() => setIsLoginOpen(false)}
-          />
-        </div>
-      </div>
-    )}
-    </>
   );
 }
